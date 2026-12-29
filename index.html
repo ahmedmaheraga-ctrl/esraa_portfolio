@@ -30,7 +30,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    
+
     <style>
         body { font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif; }
         .nice-shadow {
@@ -53,355 +53,72 @@
             transform: translateY(-4px);
         }
     </style>
-</head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-sky-500 selection:text-white">
 
-    <!-- Header Navigation -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 sm:h-24 flex items-center justify-between">
-            
-            <!-- Logo & Profile Picture -->
-            <a href="#" class="flex items-center gap-3 group">
-                <div class="w-11 h-11 sm:w-12 sm:h-12 rounded-full overflow-hidden border-2 border-sky-500 shadow-md group-hover:scale-105 transition duration-300 shrink-0">
-                    <img src="./WhatsApp Image 2026-12-29 at 4.01.06 PM.jpeg" alt="Dr. Esraa Mokhtar" class="w-full h-full object-cover">
-                </div>
-                <div>
-                    <span class="text-xs sm:text-lg font-black text-sky-600 tracking-wide block leading-none" data-i18n="navName">د. إسراء مختار</span>
-                    <span class="text-xs sm:text-sm font-black text-slate-900 tracking-tight block mt-1" data-i18n="navTitle">أخصائية علوم وأحياء</span>
-                </div>
-            </a>
-
-            <!-- Desktop Nav Links -->
-            <nav class="hidden lg:flex items-center space-x-5 xl:space-x-6 space-x-reverse text-sm font-bold">
-                <a href="#about" class="text-slate-600 hover:text-sky-600 transition py-2" data-i18n="menuAbout">المؤهلات</a>
-                <a href="#curricula" class="text-slate-600 hover:text-sky-600 transition py-2" data-i18n="menuCurricula">المناهج</a>
-                <a href="#experience" class="text-slate-600 hover:text-sky-600 transition py-2" data-i18n="menuExp">الخبرات</a>
-                <a href="#skills" class="text-slate-600 hover:text-sky-600 transition py-2" data-i18n="menuSkills">طرق التدريس</a>
-                <a href="#testimonials" class="text-slate-600 hover:text-sky-600 transition py-2" data-i18n="menuReviews">تعليقات اولياء الامور والطلاب</a>
-                <a href="#faq" class="text-slate-600 hover:text-sky-600 transition py-2" data-i18n="menuFaq">الأسئلة الشائعة</a>
-                <a href="#enroll-form" class="text-slate-600 hover:text-sky-600 transition py-2" data-i18n="menuBook">حجز حصة</a>
-            </nav>
-
-            <!-- Right Actions (Language Switcher + Mobile Hamburger) -->
-            <div class="flex items-center gap-2 sm:gap-2.5">
-                <!-- Language Toggle Button -->
-                <button onclick="toggleLanguage()" id="langToggleBtn" class="px-3 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold text-xs transition flex items-center gap-1.5 shadow-sm">
-                    <i class="fa-solid fa-globe"></i>
-                    <span id="langText">English</span>
-                </button>
-
-                <!-- Mobile Menu Button -->
-                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-lg focus:outline-none">
-                    <i class="fa-solid fa-bars" id="menu-icon"></i>
-                </button>
-            </div>
-        </div>
-
-        <!-- Mobile Nav Menu Dropdown -->
-        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-100 px-6 py-4 space-y-3 shadow-lg">
-            <a href="#about" onclick="toggleMobileMenu()" class="block w-full text-right font-bold text-slate-700 hover:text-sky-600 py-2" data-i18n="menuAbout">المؤهلات والملخص</a>
-            <a href="#curricula" onclick="toggleMobileMenu()" class="block w-full text-right font-bold text-slate-700 hover:text-sky-600 py-2" data-i18n="menuCurricula">المناهج والبرامج</a>
-            <a href="#experience" onclick="toggleMobileMenu()" class="block w-full text-right font-bold text-slate-700 hover:text-sky-600 py-2" data-i18n="menuExp">الخبرات والنجاحات</a>
-            <a href="#skills" onclick="toggleMobileMenu()" class="block w-full text-right font-bold text-slate-700 hover:text-sky-600 py-2" data-i18n="menuSkills">طرق التدريس والتقنية</a>
-            <a href="#testimonials" onclick="toggleMobileMenu()" class="block w-full text-right font-bold text-slate-700 hover:text-sky-600 py-2" data-i18n="menuReviews">تعليقات اولياء الامور والطلاب</a>
-            <a href="#faq" onclick="toggleMobileMenu()" class="block w-full text-right font-bold text-slate-700 hover:text-sky-600 py-2" data-i18n="menuFaq">الأسئلة الشائعة</a>
-            <a href="#enroll-form" onclick="toggleMobileMenu()" class="block w-full text-right font-bold text-slate-700 hover:text-sky-600 py-2" data-i18n="menuBook">حجز حصة</a>
-        </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section class="hero-gradient pt-10 pb-16 relative overflow-hidden border-b border-sky-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-            
-            <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-100 text-sky-700 text-xs font-bold border border-sky-200 mx-auto lg:mx-auto lg:ml-auto">
-                    <span class="w-2.5 h-2.5 rounded-full bg-sky-500 animate-pulse"></span>
-                    <span data-i18n="heroBadge">خبرة +10 سنوات • خبيرة مناهج الخليج والدولية</span>
-                </div>
-                
-                <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 leading-tight">
-                    <span class="text-sky-600 text-4xl sm:text-6xl font-black tracking-tight block mb-2 bg-gradient-to-r from-sky-600 to-sky-400 bg-clip-text text-transparent" data-i18n="heroName">د. إسراء مختار</span>
-                    <span data-i18n="heroTitle">أخصائية تدريس العلوم والأحياء والعلوم المتكاملة</span>
-                </h1>
-                
-                <p class="text-slate-700 text-sm sm:text-lg leading-relaxed max-w-2xl font-semibold mx-auto lg:mx-auto" data-i18n="heroDesc">
-                    معلمة علوم وأحياء ذات خبرة وكفاءة عالية، متخصصة في التعلم المرتكز على الطالب، التعلم الاستقصائي، واستراتيجيات الSTEM لمصر ودول الخليج (السعودية، الإمارات، الكويت، قطر، عمان).
-                </p>
-
-                <!-- Professional Strengths Badges -->
-                <div class="flex flex-wrap justify-center lg:justify-start gap-2 pt-1">
-                    <span class="px-3 py-1 rounded-lg bg-white/90 border border-slate-200 text-slate-700 text-xs font-bold shadow-sm" data-i18n="badge1">ذكاء اصطناعي بالتعليم</span>
-                    <span class="px-3 py-1 rounded-lg bg-white/90 border border-slate-200 text-slate-700 text-xs font-bold shadow-sm" data-i18n="badge2">التعليم المتميز</span>
-                    <span class="px-3 py-1 rounded-lg bg-white/90 border border-slate-200 text-slate-700 text-xs font-bold shadow-sm" data-i18n="badge3">التعلم الاستقصائي</span>
-                    <span class="px-3 py-1 rounded-lg bg-white/90 border border-slate-200 text-slate-700 text-xs font-bold shadow-sm" data-i18n="badge4">التحضير للامتحانات</span>
-                </div>
-
-                <!-- Action Buttons & Social Icons added in Hero -->
-                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3 pt-4">
-                    <a href="#enroll-form" class="px-6 py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-sky-600/25 transition duration-300 flex items-center gap-2">
-                        <i class="fa-solid fa-calendar-check text-lg"></i>
-                        <span data-i18n="bookSessionBtn">احجز حصتك الآن</span>
-                    </a>
-                    
-                    <a href="https://wa.me/201550481063" target="_blank" rel="noopener" class="px-5 py-3.5 rounded-2xl bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs sm:text-sm shadow-xl shadow-[#25D366]/20 transition duration-300 flex items-center gap-2">
-                        <i class="fa-brands fa-whatsapp text-xl"></i>
-                        <span data-i18n="whatsappBtn">واتساب</span>
-                    </a>
-
-                    <!-- YouTube Hero Button -->
-                    <a href="https://youtube.com/@scibiodresraa" target="_blank" rel="noopener" class="w-12 h-12 rounded-2xl bg-[#FF0000] hover:bg-[#cc0000] text-white shadow-lg shadow-[#FF0000]/20 hover:scale-105 transition-all duration-300 flex items-center justify-center text-lg" title="YouTube Channel">
-                        <i class="fa-brands fa-youtube"></i>
-                    </a>
-
-                    <!-- LinkedIn Hero Button -->
-                    <a href="https://www.linkedin.com/in/esraa-m-mokhtar🦋-46a05748" target="_blank" rel="noopener" class="w-12 h-12 rounded-2xl bg-[#0A66C2] hover:bg-[#084e96] text-white shadow-lg shadow-[#0A66C2]/20 hover:scale-105 transition-all duration-300 flex items-center justify-center text-lg" title="LinkedIn Profile">
-                        <i class="fa-brands fa-linkedin-in"></i>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Profile Picture in Hero -->
-            <div class="lg:col-span-5 relative flex justify-center">
-                <div class="relative w-64 h-64 sm:w-80 sm:h-80 lg:w-96 lg:h-96">
-                    <div class="w-full h-full rounded-full overflow-hidden border-8 border-white shadow-2xl relative z-10 nice-shadow-hover transition duration-500">
-                        <img src="./WhatsApp Image 2026-12-29 at 4.01.06 PM.jpeg" alt="Dr. Esraa Mokhtar Profile" class="w-full h-full object-cover">
-                    </div>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- SECTION 1: Academic Qualifications & Professional Summary -->
-    <section id="about" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            
-            <div class="bg-white p-6 sm:p-12 rounded-3xl border border-slate-200/80 nice-shadow mb-16">
-                <div class="flex items-center gap-3 mb-4">
-                    <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center font-bold">
-                        <i class="fa-solid fa-user-check"></i>
-                    </div>
-                    <span class="text-xs font-bold text-sky-600 uppercase tracking-widest" data-i18n="sec1Tag">الملخص المهني</span>
-                </div>
-                <h2 class="text-xl sm:text-3xl font-black text-slate-900 mb-4" data-i18n="sec1Title">تطوير تعليم العلوم من خلال الابتكار والرعاية الفردية</h2>
-                <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6" data-i18n="sec1Desc">
-                    معلمة علوم وأحياء تتمتع بخبرة تزيد عن 10 سنوات في تدريس الفصول الدراسية وعبر المنصات الإلكترونية. متمكنة من تقديم تعليم عالي الجودة لمناهج الخليج (السعودية، الإمارات، الكويت، قطر، عمان) فضلاً عن الإلمام القوي بالأساليب التعليمية الدولية. أثبتت كفاءة عالية في التعليم المرتكز على الطالب، والتدريس الاستقصائي، وتعليم الـ STEM، والتعليم المتمايز، مع قدرة مثبتة على تحسين التحصيل الدراسي للطلاب وتبسيط المفاهيم العلمية المعقدة.
-                </p>
-                
-            </div>
-
-            <div class="text-center max-w-3xl mx-auto mb-12">
-                <span class="text-xs font-bold text-sky-600 uppercase tracking-widest block mb-2" data-i18n="eduTag">التعليم والدرجات العلمية</span>
-                <h2 class="text-2xl sm:text-3xl font-black text-slate-900" data-i18n="eduTitle">المسار الأكاديمي</h2>
-            </div>
-
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 nice-shadow nice-shadow-hover transition duration-300">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl sm:text-3xl font-bold mb-6">
-                        <i class="fa-solid fa-graduation-cap"></i>
-                    </div>
-                    <span class="text-xs font-bold text-sky-600 block mb-1" data-i18n="edu1Sub">كلية التربية - جامعة طنطا (2015)</span>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-2" data-i18n="edu1Title">الدبلوم العام في التربية</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4" data-i18n="edu1Desc">تخصص طرق تدريس العلوم والأحياء، النظريات التربوية الحديثة، وإدارة الصفوف بكفاءة عالية.</p>
-                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold" data-i18n="edu1Grade">التقدير: جيد جداً</span>
-                </div>
-
-                <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 nice-shadow nice-shadow-hover transition duration-300">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl sm:text-3xl font-bold mb-6">
-                        <i class="fa-solid fa-microscope"></i>
-                    </div>
-                    <span class="text-xs font-bold text-purple-600 block mb-1" data-i18n="edu2Sub">كلية العلوم - جامعة المنوفية (2014)</span>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-2" data-i18n="edu2Title">دبلوم الدراسات العليا</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4" data-i18n="edu2Desc">تخصص ميكروبيولوجي خاص - دراسات بحثية متقدمة في بيولوجيا الخلايا والتطبيقات المجهرية.</p>
-                    <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold" data-i18n="edu2Grade">التقدير: جيد جداً</span>
-                </div>
-
-                <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 nice-shadow nice-shadow-hover transition duration-300 sm:col-span-2 lg:col-span-1">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl sm:text-3xl font-bold mb-6">
-                        <i class="fa-solid fa-flask"></i>
-                    </div>
-                    <span class="text-xs font-bold text-amber-600 block mb-1" data-i18n="edu3Sub">كلية العلوم - جامعة طنطا (2013)</span>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-2" data-i18n="edu3Title">بكالوريوس العلوم (B.Sc.)</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-4" data-i18n="edu3Desc">قسم الميكروبيولوجي - دراسات متعمقة في علوم الأحياء، العمليات الحيوية، والتقنيات المختبرية.</p>
-                    <span class="px-3 py-1 rounded-full bg-sky-100 text-sky-700 text-xs font-bold" data-i18n="edu3Grade">التقدير: جيد (مرتفع)</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 2: Curricula Experience -->
-    <section id="curricula" class="py-16 sm:py-20 bg-white border-b border-slate-200/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-xs font-bold text-sky-600 uppercase tracking-widest block mb-2" data-i18n="currTag">تغطية شاملة</span>
-                <h2 class="text-2xl sm:text-4xl font-black text-slate-900" data-i18n="currTitle">المناهج الوطنية، الخليجية والدولية</h2>
-                <p class="text-slate-600 text-sm mt-3" data-i18n="currDesc">تقديم خطط دروس مخصصة، أوراق عمل دورية، ومراجعات امتحانية لمختلف الأنظمة التعليمية بالمنطقة العربية.</p>
-            </div>
-
-            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200/80 nice-shadow nice-shadow-hover">
-                    <div class="text-4xl mb-4">🇸🇦</div>
-                    <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl mb-2" data-i18n="c1Title">المنهج السعودي</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="c1Desc">تغطية كاملة للمراحل الابتدائية، المتوسطة، والثانوية مع مراجعات وأوراق عمل مخصصة للاختبارات الدورية النهائية.</p>
-                </div>
-
-                <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200/80 nice-shadow nice-shadow-hover">
-                    <div class="text-4xl mb-4">🇦🇪</div>
-                    <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl mb-2" data-i18n="c2Title">منهج الإمارات</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="c2Desc">متوافق مع معايير وزارة التربية والتعليم الإماراتية، متضمناً إطار عمل الـ STEM والوحدات التفاعلية الإلكترونية.</p>
-                </div>
-
-                <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200/80 nice-shadow nice-shadow-hover">
-                    <div class="text-4xl mb-4">🇰🇼</div>
-                    <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl mb-2" data-i18n="c3Title">منهج الكويت</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="c3Desc">تدريس مادة العلوم والأحياء بتركيز كبير على تبسيط الأنظمة والرسومات البيولوجية المعقدة لضمان الدرجات النهائية.</p>
-                </div>
-
-                <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200/80 nice-shadow nice-shadow-hover">
-                    <div class="text-4xl mb-4">🇶🇦 🇴🇲</div>
-                    <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl mb-2" data-i18n="c4Title">مناهج قطر وعمان</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="c4Desc">تحضير مكثف للامتحانات، تدريبات بنوك الأسئلة، ومتابعة مستمرة لرفع المستوى الأكاديمي للطلاب.</p>
-                </div>
-
-                <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200/80 nice-shadow nice-shadow-hover">
-                    <div class="text-4xl mb-4">🇪🇬</div>
-                    <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl mb-2" data-i18n="c5Title">المنهج المصري</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="c5Desc">تدريس مادة العلوم، الأحياء (Biology)، والعلوم المتكاملة للمدارس الحكومية، التجريبية واللغات.</p>
-                </div>
-
-                <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200/80 nice-shadow nice-shadow-hover">
-                    <div class="text-4xl mb-4">🌐</div>
-                    <h3 class="font-extrabold text-slate-900 text-lg sm:text-xl mb-2" data-i18n="c6Title">الأسلوب الدولي (International)</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="c6Desc">دمج اللغة الإنجليزية بطلاقة في الشرح، وتطبيق استراتيجيات التعلم الاستقصائي والتفكير النقدي المتقدم.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 3: Professional Experience & Key Achievements -->
-    <section id="experience" class="py-16 sm:py-20 bg-slate-50 border-b border-slate-200/60">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-xs font-bold text-sky-600 uppercase tracking-widest block mb-2" data-i18n="expTag">السجل المهني</span>
-                <h2 class="text-2xl sm:text-4xl font-black text-slate-900" data-i18n="expTitle">الخبرات العملية وأبرز الإنجازات</h2>
-            </div>
-
-            <div class="space-y-8">
-                <div class="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200 relative nice-shadow nice-shadow-hover">
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-6">
-                        <div>
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="job1Title">معلمة علوم وأحياء (Science & Biology Teacher)</h3>
-                            <p class="text-xs sm:text-sm font-bold text-sky-600" data-i18n="job1Sub">الدروس الخصوصية والتعليم عن بُعد (Online Teaching)</p>
-                        </div>
-                        <span class="self-start sm:self-auto px-4 py-1.5 rounded-full bg-sky-100 text-sky-700 text-xs font-bold" data-i18n="job1Date">2015 – حتى الآن (+10 سنوات)</span>
-                    </div>
-
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <div>
-                            <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider mb-3 flex items-center gap-2">
-                                <i class="fa-solid fa-list-check text-sky-600"></i> <span data-i18n="respTitle">المسؤوليات الرئيسية</span>
-                            </h4>
-                            <ul class="text-xs sm:text-sm text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
-                                <li data-i18n="r1">تقديم دروس منظمة في العلوم والأحياء لطلاب المراحل الإعدادية والمتوسطة والثانوية.</li>
-                                <li data-i18n="r2">شرح المناهج الدراسية المصرية والخليجية المختلفة (السعودية، الإمارات، الكويت، قطر، عمان).</li>
-                                <li data-i18n="r3">تصميم خطط دروس مخصصة، أوراق عمل، اختبارات قصيرة وأدوات تقييم مستمرة.</li>
-                                <li data-i18n="r4">تقديم حصص فردية والجماعية تفاعلية عبر منصات التعليم الرقمي.</li>
-                                <li data-i18n="r5">تطبيق استراتيجيات التعليم المتمايز بناءً على سرعة الاستيعاب الفردية للطلاب.</li>
-                                <li data-i18n="r6">التواصل المستظم مع أولياء الأمور لتقديم تقارير دورية عن مستوى ومتابعة الطلاب.</li>
-                                <li data-i18n="r7">دمج الأدوات التقنية الحديثة والذكاء الاصطناعي بشكل مباشر في جلسات الشرح.</li>
-                            </ul>
-                        </div>
-
-                        <div>
-                            <h4 class="text-xs font-black text-slate-800 uppercase tracking-wider mb-3 flex items-center gap-2">
-                                <i class="fa-solid fa-trophy text-amber-500"></i> <span data-i18n="achTitle">أبرز الإنجازات</span>
-                            </h4>
-                            <ul class="text-xs sm:text-sm text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
-                                <li data-i18n="a1">تحسين ملحوظ في المستوى الأكاديمي والتحصيلي لمئات الطلاب عبر دول الخليج.</li>
-                                <li data-i18n="a2">مساعدة الطلاب على تحقيق الدرجات النهائية في امتحانات العلوم والأحياء النهائية.</li>
-                                <li data-i18n="a3">بناء سمعة ممتازة وموثوقة على منصات التدريس الإلكتروني الكبرى.</li>
-                                <li data-i18n="a4">تقديم مئات الحصص التفاعلية الناجحة عبر الإنترنت بمستويات تفاعل عالية جداً.</li>
-                                <li data-i18n="a5">تسهيل استيعاب المواد العلمية المعقدة باستخدام الوسائل البصرية والذكاء الاصطناعي.</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white p-6 sm:p-10 rounded-3xl border border-slate-200 relative nice-shadow nice-shadow-hover">
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
-                        <div>
-                            <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900" data-i18n="job2Title">معلمة علوم (Science Teacher)</h3>
-                            <p class="text-xs sm:text-sm font-bold text-sky-600" data-i18n="job2Sub">المدرسة القبطية الإعدادية بنات</p>
-                        </div>
-                        <span class="self-start sm:self-auto px-4 py-1.5 rounded-full bg-slate-200 text-slate-700 text-xs font-bold" data-i18n="job2Date">تدريس مدرسي نظامي</span>
-                    </div>
-                    <ul class="text-xs sm:text-sm text-slate-600 space-y-2 list-disc list-inside leading-relaxed">
-                        <li data-i18n="jr1">تدريس مادة العلوم للمرحلة الإعدادية باستخدام استراتيجيات التعلم النشط.</li>
-                        <li data-i18n="jr2">إدارة الفصل الدراسي وخلق بيئة تعليمية محفزة ومناسبة لنمو الطالبات.</li>
-                        <li data-i18n="jr3">إعداد الامتحانات والاختبارات وأدوات التقييم التشخيصية لقياس مخرجات التعلم.</li>
-                        <li data-i18n="jr4">التعاون الفعال مع الهيئة التدريسية ودعم الطالبات أكاديمياً وسلوكياً.</li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- SECTION 4: Teaching Methodology & Digital Tools -->
-    <section id="skills" class="py-16 sm:py-20 bg-white border-b border-slate-200/60">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="text-center max-w-3xl mx-auto mb-16">
-                <span class="text-xs font-bold text-sky-600 uppercase tracking-widest block mb-2" data-i18n="methTag">التربوية الحديثة</span>
-                <h2 class="text-2xl sm:text-4xl font-black text-slate-900" data-i18n="methTitle">طرق التدريس والبنية التقنية الرقمية</h2>
-            </div>
-
-            <div class="grid md:grid-cols-3 gap-6 sm:gap-8">
-                <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200/80 nice-shadow nice-shadow-hover">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl sm:text-3xl font-bold mb-6">
-                        <i class="fa-solid fa-brain"></i>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4" data-i18n="m1Title">استراتيجيات التدريس</h3>
-                    <ul class="text-xs sm:text-sm text-slate-600 space-y-2.5 list-disc list-inside leading-relaxed">
-                        <li data-i18n="ms1">التعلم المرتكز على الطالب (Student-Centered Learning)</li>
-                        <li data-i18n="ms2">التعلم الاستقصائي (Inquiry-Based Learning)</li>
-                        <li data-i18n="ms3">استراتيجيات التعلم النشط (Active Learning)</li>
-                        <li data-i18n="ms4">التعليم القائم على الـ STEM</li>
-                        <li data-i18n="ms5">التعليم المتميز (Differentiated Instruction)</li>
-                        <li data-i18n="ms6">التقييم المستمر والتغذية الراجعة</li>
-                        <li data-i18n="ms7">أطر التعلم المدمج (Blended Learning)</li>
-                    </ul>
-                </div>
-
-                <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200/80 nice-shadow nice-shadow-hover">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-2xl sm:text-3xl font-bold mb-6">
-                        <i class="fa-solid fa-laptop-code"></i>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4" data-i18n="m2Title">المنصات الرقمية</h3>
-                    <div class="flex flex-wrap gap-2 pt-2">
-                        <span class="px-3 py-1.5 rounded-xl bg-white border text-slate-800 text-xs font-bold shadow-sm">Zoom</span>
-                        <span class="px-3 py-1.5 rounded-xl bg-white border text-slate-800 text-xs font-bold shadow-sm">Google Meet</span>
-                        <span class="px-3 py-1.5 rounded-xl bg-white border text-slate-800 text-xs font-bold shadow-sm">Google Classroom</span>
-                        <span class="px-3 py-1.5 rounded-xl bg-white border text-slate-800 text-xs font-bold shadow-sm">Microsoft Teams</span>
-                        <span class="px-3 py-1.5 rounded-xl bg-white border text-slate-800 text-xs font-bold shadow-sm">Kahoot / Quizizz</span>
-                        <span class="px-3 py-1.5 rounded-xl bg-white border text-slate-800 text-xs font-bold shadow-sm">السبورة الذكية (Smart Board)</span>
-                        <span class="px-3 py-1.5 rounded-xl bg-white border text-slate-800 text-xs font-bold shadow-sm">Canva for Education</span>
-                    </div>
-                </div>
-
-                <div class="bg-slate-50 p-6 sm:p-8 rounded-3xl border border-slate-200/80 nice-shadow nice-shadow-hover sm:col-span-2 md:col-span-1">
-                    <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-purple-100 text-purple-600 flex items-center justify-center text-2xl sm:text-3xl font-bold mb-6">
-                        <i class="fa-solid fa-robot"></i>
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-extrabold text-slate-900 mb-4" data-i18n="m3Title">الذكاء الاصطناعي والشهادات</h3>
-                    <ul class="text-xs sm:text-sm text-slate-600 space-y-2.5 list-disc list-inside leading-relaxed mb-4">
-                        <li data-i18n="mc1">أدوات الذكاء الاصطناعي التعليمية (ChatGPT, Gemini)</li>
-                        <li data-i18n="mc2">شهادة تكنولوجيا المعلومات والاتصالات في التعليم (ICT)</li>
-                        <li data-i18n="mc3">شهادة ICDL الدولية</li>
-                        <li data-i18n="mc4">دورات طرائق التدريس عبر الإنترنت</li>
-                    </ul>
-                    <div class="pt-4 border-t border-slate-200 flex justify-between text-xs font-extrabold">
-                        <span class="text-slate-700" data-i18n="langArabic">اللغة العربية: <span class="text-sky-600">اللغة الأم</span></span>
-                        <span class="text-slate-700" data-i18n="langEnglish">اللغة الإنجليزية: <span class="text-sky-600">جيد جداً</span></span>
-                    </div>
+    <!-- New visual identity inspired by the supplied reference image -->
+    <style id="reference-image-color-theme">
+        :root {
+            --brand-blush: #F8ECEC;
+            --brand-burgundy: #4B202D;
+            --brand-burgundy-deep: #391722;
+            --brand-green: #356B48;
+            --brand-sage: #E3F0E2;
+            --brand-sage-border: #D2E4D1;
+            --brand-white: #FFFFFF;
+        }
+        body {
+            background-color: var(--brand-blush) !important;
+            color: var(--brand-burgundy) !important;
+            selection-background-color: var(--brand-burgundy);
+        }
+        body::selection, body *::selection {
+            background: var(--brand-burgundy) !important;
+            color: #fff !important;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #F8ECEC 0%, #F3E2E3 100%) !important;
+        }
+        header.sticky {
+            background: rgba(248, 236, 236, .96) !important;
+            border-color: #EAD8DA !important;
+        }
+        footer, footer.bg-slate-900 {
+            background: var(--brand-burgundy) !important;
+            border-color: var(--brand-burgundy-deep) !important;
+        }
+        /* Main accent colors: green for headings and labels, burgundy for primary actions. */
+        [class~="text-sky-600"], [class~="text-sky-700"], [class~="text-sky-800"] {
+            color: var(--brand-green) !important;
+        }
+        [class~="bg-sky-100"] {
+            background-color: var(--brand-sage) !important;
+        }
+        [class~="bg-sky-200"], [class~="hover:bg-sky-200"]:hover {
+            background-color: #D4E7D3 !important;
+        }
+        [class~="bg-sky-500"] {
+            background-color: var(--brand-green) !important;
+        }
+        [class~="bg-sky-600"] {
+            background-color: var(--brand-burgundy) !important;
+        }
+        [class~="hover:bg-sky-700"]:hover {
+            background-color: var(--brand-burgundy-deep) !important;
+        }
+        [class~="border-sky-100"], [class~="border-sky-200"], [class~="border-sky-500"] {
+            border-color: var(--brand-sage-border) !important;
+        }
+        [class~="from-sky-600"] { --tw-gradient-from: var(--brand-green) var(--tw-gradient-from-position) !important; }
+        [class~="to-sky-400"] { --tw-gradient-to: #6F9879 var(--tw-gradient-to-position) !important; }
+        [class~="shadow-sky-600/25"] { --tw-shadow-color: rgba(75, 32, 45, .22) !important; }
+        .nice-shadow { box-shadow: 0 20px 40px -15px rgba(75, 32, 45, .10) !important; }
+        .nice-shadow-hover:hover { box-shadow: 0 25px 50px -12px rgba(75, 32, 45, .20) !important; }
+        /* Soft blush page sections, white content cards, and sage secondary panels. */
+        [class~="bg-slate-50"] { background-color: var(--brand-blush) !important; }
+        [class~="bg-slate-100"] { background-color: #F1E3E4 !important; }
+        [class~="bg-slate-200"] { background-color: #EADBDD !important; }
+        [class~="bg-white"] { background-color: var(--brand-white) !important; }
+        [class~="text-slate-900"], [class~="text-slate-800"] { color: var(--brand-burgundy) !important; }
+                            </div>
                 </div>
             </div>
         </div>
@@ -597,9 +314,15 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-4">
             <p class="font-bold text-slate-300" data-i18n="footerTitle">د. إسراء مختار &bull; أخصائية تدريس العلوم والأحياء</p>
             <div class="flex justify-center items-center gap-5 pt-2 text-xl">
-                <a href="https://youtube.com/@scibiodresraa" target="_blank" rel="noopener" class="text-slate-400 hover:text-[#FF0000] transition" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
-                <a href="https://www.linkedin.com/in/esraa-m-mokhtar🦋-46a05748" target="_blank" rel="noopener" class="text-slate-400 hover:text-[#0A66C2] transition" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                <a href="https://wa.me/201550481063" target="_blank" rel="noopener" class="text-slate-400 hover:text-[#25D366] transition" title="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="https://youtube.com/@scibiodresraa" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-[#FF0000] transition" title="YouTube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                <a href="https://www.instagram.com/scibiologista" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-[#E1306C] transition" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/share/18w8k3eRZ8/" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-[#1877F2] transition" title="Facebook" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                <a href="https://www.tiktok.com/@dresraamokhtar" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-white transition" title="TikTok" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+                <a href="https://www.snapchat.com/add/dresraamokhtar1" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-[#FFFC00] transition" title="Snapchat" aria-label="Snapchat"><i class="fa-brands fa-snapchat"></i></a>
+                <a href="https://wa.me/201550481063" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-[#25D366] transition" title="WhatsApp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+            </div>
+                        <a href="https://www.snapchat.com/add/dresraamokhtar1" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-[#FFFC00] transition" title="Snapchat" aria-label="Snapchat"><i class="fa-brands fa-snapchat"></i></a>
+                <a href="https://wa.me/201550481063" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-[#25D366] transition" title="WhatsApp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
                 <a href="mailto:esraascience15@gmail.com" class="text-slate-400 hover:text-white transition" title="Email"><i class="fa-solid fa-envelope"></i></a>
             </div>
             <p class="text-xs text-slate-400 mt-2">Email: esraascience15@gmail.com</p>
@@ -798,7 +521,7 @@
                 job1Date: "2015 – Present (10+ Years)",
                 respTitle: "Key Responsibilities",
                 r1: "Deliver structured Science & Biology lessons for preparatory, middle, and secondary students.",
-                r2: "Teach students across Egyptian and Gulf curricula (Saudi Arabia, UAE, Kuwait, Qatar, Oman).",
+                                r2: "Teach students across Egyptian and Gulf curricula (Saudi Arabia, UAE, Kuwait, Qatar, Oman).",
                 r3: "Design custom lesson plans, worksheets, quizzes, and continuous evaluation tools.",
                 r4: "Provide one-on-one and interactive group online sessions using digital platforms.",
                 r5: "Apply differentiated instruction based on individual student learning pace.",
